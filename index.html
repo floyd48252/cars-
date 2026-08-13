@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ORM Travel, Car Hire, Tours and BnBs in Kenya. Explore tours, hire a car, book a BnB, airport transfers and WhatsApp booking support." />
+    <meta name="keywords" content="ORM, car hire, tours, BnBs, travel, airport transfers, Kenya, Nakuru, safari, booking" />
+    <meta name="author" content="ORM" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>ORM | Tours, Car Hire, BnBs & Transfers</title>
+
+    <style>
+         :root {
+            --bg: #07111f;
+            --bg2: #0b1b31;
+            --card: #0f223d;
+            --muted: #9fb3c8;
+            --text: #eaf2ff;
+            --brand: #f59e0b;
+            --brand2: #22c55e;
+            --line: rgba(255, 255, 255, .08);
+            --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+            --radius: 22px;
+            --container: 1200px;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle at top left, rgba(245, 158, 11, .16), transparent 30%), radial-gradient(circle at top right, rgba(34, 197, 94, .12), transparent 30%), linear-gradient(180deg, var(--bg), #06101b 55%, #040b14);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+        
+        .container {
+            width: min(100% - 2rem, var(--container));
+            margin-inline: auto
+        }
+        
+        .section {
+            padding: 80px 0
+        }
+        
+        .section-title {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px
+        }
+        
+        .section-title h2,
+        .section-title h3 {
+            margin: 0;
+            font-size: clamp(1.6rem, 3vw, 2.4rem)
+        }
+        
+        .section-title p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 720px
+        }
+        
+        .topbar {
+            background: rgba(255, 255, 255, .04);
+            border-bottom: 1px solid var(--line);
+            font-size: .95rem;
+        }
+        
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+            padding: .75rem 0;
+            flex-wrap: wrap;
+            color: var(--muted)
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            font-weight: 700;
+            color: var(--text)
+        }
+        
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+        }
+        
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(18px);
+            background: rgba(7, 17, 31, .7);
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 0
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap
+        }
+        
+        .nav-links a {
+            color: var(--muted);
+            padding: .4rem .2rem;
+            font-weight: 600
+        }
+        
+        .nav-links a:hover {
+            color: var(--text)
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .9rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: .25s ease;
+            cursor: pointer;
+            white-space: nowrap
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand), #f97316);
+            color: #111827
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, .06);
+            border-color: var(--line);
+            color: var(--text)
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--brand2), #16a34a);
+            color: #06210f
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px)
+        }
+        
+        .hero {
+            position: relative;
+            padding: 56px 0 34px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .hero-scene {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: .45;
+            filter: saturate(.8) contrast(1.05);
+        }
+        
+        .hero-track {
+            position: absolute;
+            inset: 0;
+            width: max-content;
+            display: flex;
+            gap: 18px;
+            padding: 18px 0 0;
+            animation: slideCars 36s linear infinite;
+        }
+        
+        .hero-track span {
+            display: block;
+            width: min(30vw, 420px);
+            min-width: 220px;
+            height: 100%;
+            border-radius: 22px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .22);
+            border: 1px solid rgba(255, 255, 255, .18);
+        }
+        
+        @keyframes slideCars {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 28px;
+            align-items: center
+        }
+        
+        .hero-copy {
+            padding: 1rem 0;
+        }
+        
+        .hero-copy h1 {
+            margin: 0 0 14px;
+            font-size: clamp(2.3rem, 5vw, 4.8rem);
+            line-height: 1.05
+        }
+        
+        .hero-copy p {
+            margin: 0 0 24px;
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 1.05rem
+        }
+        
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px
+        }
+        
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+        
+        .badge {
+            padding: .55rem .8rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .92rem
+        }
+        
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03));
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: var(--shadow)
+        }
+        
+        .hero-media {
+            min-height: 430px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, .55)), url('WhatsApp Image 2026-08-12 at 22.10.19.jpeg') center/cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 22px;
+            overflow: hidden
+        }
+        
+        .hero-media .overlay {
+            background: rgba(7, 17, 31, .72);
+            border: 1px solid var(--line);
+            padding: 18px;
+            border-radius: 20px;
+            width: 100%
+        }
+        
+        .overlay h3 {
+            margin: 0 0 8px
+        }
+        
+        .overlay p {
+            margin: 0;
+            color: var(--muted)
+        }
+        
+        .grid-3,
+        .grid-4 {
+            display: grid;
+            gap: 18px
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr)
+        }
+        
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .card-body {
+            padding: 18px
+        }
+        
+        .card h3,
+        .card h4 {
+            margin: 0 0 8px
+        }
+        
+        .card p {
+            margin: 0;
+            color: var(--muted)
+        }
+        
+        .card-media {
+            height: 200px;
+            background: #10233f center/cover no-repeat;
+        }
+        
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px
+        }
+        
+        .pill {
+            font-size: .86rem;
+            padding: .38rem .68rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--line);
+            color: var(--muted)
+        }
+        
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff
+        }
+        
+        .price small {
+            font-size: .9rem;
+            color: var(--muted);
+            font-weight: 500
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px
+        }
+        
+        .stat-wrap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line)
+        }
+        
+        .stat strong {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 8px
+        }
+        
+        .stat span {
+            color: var(--muted)
+        }
+        
+        .testimonial {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+        
+        .quote {
+            font-size: 1rem;
+            color: var(--text)
+        }
+        
+        .person {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: .95rem
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: start
+        }
+        
+        .contact-list {
+            display: grid;
+            gap: 14px
+        }
+        
+        .contact-item {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line)
+        }
+        
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0;
+            color: var(--muted)
+        }
+        /* Floating testimonial widget (bottom-left) */
+        
+        .floating-testimonial {
+            position: fixed;
+            left: 18px;
+            bottom: 18px;
+            z-index: 3000;
+            width: 360px;
+            max-width: calc(100% - 36px);
+            pointer-events: auto;
+            font-size: 1rem;
+        }
+        
+        .testimonial-bubble {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.56);
+            color: var(--text);
+            opacity: 0;
+            transform: translate(-18px, 18px) scale(.985) rotate(-1deg);
+            transition: transform 700ms cubic-bezier(.2, .9, .2, 1), opacity 450ms ease;
+            will-change: transform, opacity;
+            backdrop-filter: none;
+            font-weight: 500;
+            line-height: 1.25;
+        }
+        
+        .testimonial-bubble.enter {
+            opacity: 1;
+            transform: translate(0, 0) scale(1) rotate(0deg);
+        }
+        
+        .testimonial-bubble.exit {
+            opacity: 0;
+            transform: translate(-12px, 32px) scale(.98) rotate(-0.6deg);
+        }
+        
+        .testimonial-bubble .text {
+            margin: 0 0 10px;
+            color: #ffffff;
+            font-size: 1.03rem;
+            font-weight: 600;
+        }
+        
+        .testimonial-bubble .meta {
+            color: var(--brand);
+            font-weight: 800;
+            font-size: .95rem;
+        }
+        
+        @media (max-width: 540px) {
+            /* Show a mobile-friendly full-width testimonial banner above the floating WhatsApp button */
+            .floating-testimonial {
+                display: block;
+                left: 12px;
+                right: 12px;
+                bottom: 72px;
+                /* leave space for floating WhatsApp */
+                width: calc(100% - 24px);
+                max-width: none;
+                z-index: 4000;
+                font-size: 1rem;
+            }
+            .testimonial-bubble {
+                transform: none !important;
+                transition: opacity 350ms ease, transform 350ms ease;
+                padding: 12px 14px;
+                border-radius: 10px;
+                box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
+            }
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 2000;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            font-size: 1.7rem;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .35)
+        }
+        
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .grid-3,
+            .grid-4,
+            .testimonial,
+            .contact-grid,
+            .stat-wrap {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-inner,
+            .topbar-inner {
+                flex-direction: column;
+                align-items: flex-start
+            }
+            .hero-grid,
+            .grid-3,
+            .grid-4,
+            .testimonial,
+            .contact-grid,
+            .stat-wrap {
+                grid-template-columns: 1fr
+            }
+            .hero {
+                padding-top: 30px
+            }
+            .hero-media {
+                min-height: 320px
+            }
+            .nav-links {
+                gap: .8rem
+            }
+        }
+        /* Additional responsive tuning for tablets and phones */
+        
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 18px
+            }
+            .hero-track span {
+                min-width: 160px;
+                width: 48vw
+            }
+            .grid-3 {
+                grid-template-columns: 1fr 1fr
+            }
+            .grid-4 {
+                grid-template-columns: 1fr 1fr
+            }
+            .stat-wrap {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .card-media {
+                height: 160px
+            }
+            .hero-copy p {
+                font-size: 0.98rem
+            }
+        }
+        
+        @media (max-width: 540px) {
+            .nav-inner {
+                padding: 0.6rem
+            }
+            .nav-links {
+                gap: .6rem;
+                font-size: .95rem
+            }
+            .hero-copy h1 {
+                font-size: 2rem
+            }
+            .hero-track span {
+                min-width: 120px;
+                width: 46vw;
+                height: 120px;
+                border-radius: 12px;
+                background-size: cover;
+            }
+            .hero-media {
+                min-height: 220px
+            }
+            .card-media {
+                height: 140px
+            }
+            .floating-whatsapp {
+                right: 12px;
+                bottom: 12px;
+                width: 52px;
+                height: 52px
+            }
+            .floating-testimonial {
+                /* on very small screens, keep a compact fallback but JS will normally present banner */
+                left: 10px;
+                bottom: 10px;
+                width: 300px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Topbar removed per request; contact info moved to footer -->
+
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="ORM Home">
+                <img class="logo" src="logo.jpeg" alt="ORM logo" />
+                <div>
+                    <div>ORM</div>
+                    <small style="color:var(--muted)">Car Hire & Travel</small>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#services">Services</a>
+                <a href="#cars">Cars</a>
+                <a href="#bnb">BnBs</a>
+                <a href="testimonials.html">Testimonials</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <div class="hero-scene" aria-hidden="true">
+                <div class="hero-track">
+                    <span style="background-image:url('mazda demio.jpeg')"></span>
+                    <span style="background-image:url('audi a4.jpeg')"></span>
+                    <span style="background-image:url('harrier.jpeg')"></span>
+                    <span style="background-image:url('cx 5.jpeg')"></span>
+                    <span style="background-image:url('toyota v8.jpeg')"></span>
+                    <span style="background-image:url('rangerover sport.jpeg')"></span>
+                    <span style="background-image:url('mazda demio.jpeg')"></span>
+                    <span style="background-image:url('audi a4.jpeg')"></span>
+                    <span style="background-image:url('harrier.jpeg')"></span>
+                    <span style="background-image:url('cx 5.jpeg')"></span>
+                    <span style="background-image:url('toyota v8.jpeg')"></span>
+                    <span style="background-image:url('rangerover sport.jpeg')"></span>
+                </div>
+            </div>
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="badge">Reliable travel, car hire and stays</span>
+                    <h1>Explore Kenya with ORM.</h1>
+                    <p>
+                        Book premium car hire, comfortable BnBs, and reliable transfers with one trusted team. Fast WhatsApp booking, clear pricing, and service built for comfort.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-secondary" href="#cars">Hire a Car</a>
+                        <a class="btn btn-success" href="contact.html">Book Now</a>
+                    </div>
+
+                    <div class="hero-badges">
+                        <span class="badge">24/7 Booking Support</span>
+                        <span class="badge">Nakuru Based</span>
+                        <span class="badge">Airport & Hotel Transfers</span>
+                    </div>
+                </div>
+
+                <div class="hero-card">
+                    <div class="hero-media">
+                        <div class="overlay">
+                            <h3>Travel smarter with ORM</h3>
+                            <p>Clean vehicles, flexible plans, and quick WhatsApp confirmation for every booking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>Choose the service you need and book directly through WhatsApp with your preferred option pre-filled.</p>
+                </div>
+
+                <div class="grid-4">
+                    <article class="card">
+                        <div class="card-body">
+                            <h3>Car Hire</h3>
+                            <p>Daily car rental with a range of affordable and premium vehicles.</p>
+                            <div class="card-actions">
+                                <a class="btn btn-secondary" href="#cars">View Cars</a>
+                                <a class="btn btn-success" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20would%20like%20to%20hire%20a%20car." target="_blank">Book by WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article class="card">
+                        <div class="card-body">
+                            <h3>BnBs</h3>
+                            <p>Comfortable stays for short visits, weekends, and longer travel plans.</p>
+                            <div class="card-actions">
+                                <a class="btn btn-secondary" href="#bnb">View BnBs</a>
+                                <a class="btn btn-success" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20would%20like%20to%20book%20a%20BnB." target="_blank">Book by WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-body">
+                            <h3>Transfers</h3>
+                            <p>Airport, hotel, business, and long-distance transfers on request.</p>
+                            <div class="card-actions">
+                                <a class="btn btn-secondary" href="#contact">Contact Us</a>
+                                <a class="btn btn-success" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20need%20a%20transfer%20service." target="_blank">Book by WhatsApp</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="cars" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured Cars</h2>
+                    <p>Available cars for hire per day with prices. Each booking button opens WhatsApp with the selected car already filled in.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('mazda demio.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Mazda Demio</h3>
+                            <p>Economical and ideal for quick trips.</p>
+                            <div class="price">KSh 3,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Mazda%20Demio%20for%20KSh%203%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('audi a4.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Audi A4</h3>
+                            <p>Stylish executive comfort for business or leisure.</p>
+                            <div class="price">KSh 7,500 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Audi%20A4%20for%20KSh%207%2C500%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('harrier.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Harrier</h3>
+                            <p>Spacious and smooth for family and group travel.</p>
+                            <div class="price">KSh 7,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Harrier%20for%20KSh%207%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('cx 5.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>CX5</h3>
+                            <p>Premium crossover with great road presence.</p>
+                            <div class="price">KSh 7,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20CX5%20for%20KSh%207%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('toyota v8.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Toyota V8</h3>
+                            <p>Luxury SUV for long-distance comfort and status.</p>
+                            <div class="price">KSh 18,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Toyota%20V8%20for%20KSh%2018%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('rangerover sport.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Range Rover Sport</h3>
+                            <p>Top-tier premium travel with a luxury finish.</p>
+                            <div class="price">KSh 30,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Range%20Rover%20Sport%20for%20KSh%2030%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('toyota tx.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Toyota TX</h3>
+                            <p>Reliable, comfortable and suitable for family trips.</p>
+                            <div class="price">KSh 15,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Toyota%20TX%20for%20KSh%2015%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('toyota crown.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Toyota Crown</h3>
+                            <p>Elegant executive ride for comfortable city travel.</p>
+                            <div class="price">KSh 7,500 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Toyota%20Crown%20for%20KSh%207%2C500%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('nissan note.jpeg')"></div>
+                        <div class="card-body">
+                            <h3>Nissan Note</h3>
+                            <p>Affordable and efficient for daily use.</p>
+                            <div class="price">KSh 3,000 <small>/ day</small></div>
+                            <div class="card-actions">
+                                <a class="btn btn-primary" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20Nissan%20Note%20for%20KSh%203%2C000%20per%20day." target="_blank">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="bnb" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured BnBs</h2>
+                    <p>Comfortable stays for couples, families, business travelers, and weekend escapes.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80')"></div>
+                        <div class="card-body">
+                            <h3>Luxury Apartment</h3>
+                            <p>Modern stay with clean interiors and reliable service.</p>
+                            <div class="card-actions">
+                                <a class="btn btn-success" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20the%20Luxury%20Apartment%20BnB." target="_blank">Book BnB</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80')"></div>
+                        <div class="card-body">
+                            <h3>Family Stay</h3>
+                            <p>Spacious and suitable for groups or family holidays.</p>
+                            <div class="card-actions">
+                                <a class="btn btn-success" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20the%20Family%20Stay%20BnB." target="_blank">Book BnB</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80')"></div>
+                        <div class="card-body">
+                            <h3>Short-Stay Suite</h3>
+                            <p>Perfect for quick city visits and overnight stays.</p>
+                            <div class="card-actions">
+                                <a class="btn btn-success" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20want%20to%20book%20the%20Short-Stay%20Suite%20BnB." target="_blank">Book BnB</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Customers Choose ORM</h2>
+                    <p>A simple, trustworthy booking experience with fast response and flexible service options.</p>
+                </div>
+
+                <div class="stat-wrap">
+                    <div class="stat"><strong>9+</strong><span>Vehicle options</span></div>
+                    <div class="stat"><strong>3</strong><span>Main services</span></div>
+                    <div class="stat"><strong>24/7</strong><span>Booking support</span></div>
+                    <div class="stat"><strong>100%</strong><span>WhatsApp-friendly</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials moved to dedicated page. Animated pop-ins appear as a floating widget. -->
+
+
+    </main>
+
+    <!-- Floating testimonial widget (bottom-left) -->
+    <div id="testimonial-widget" class="floating-testimonial" aria-live="polite" aria-atomic="true">
+        <div class="testimonial-bubble" id="testimonial-bubble">
+            <p class="text" id="testimonial-text">Loading testimonial…</p>
+            <div class="meta" id="testimonial-meta"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+            <div>© 2026 ORM. All rights reserved.</div>
+            <div>
+                <a href="#home">Home</a> ·
+                <a href="#cars">Cars</a> ·
+                <a href="contact.html">Contact</a>
+            </div>
+            <div style="text-align:right; min-width:200px;">
+                <div><strong>Phone:</strong> <a href="tel:+254700132024">+254 700 132 024</a></div>
+                <div><strong>Email:</strong> <a href="mailto:hello@ormtravel.co.ke">hello@ormtravel.co.ke</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <a class="floating-whatsapp" href="https://wa.me/254700132024?text=Hello%20ORM%2C%20I%20would%20like%20to%20make%20a%20booking." target="_blank" aria-label="Book on WhatsApp"> 
+    🟢
+  </a>
+
+    <script>
+        (function() {
+            const testimonials = [{
+                text: "ORM made our Nakuru trip effortless — prompt driver and clean car.",
+                name: "Jane W.",
+                county: "Nakuru"
+            }, {
+                text: "Quick WhatsApp booking and friendly service. Highly recommend.",
+                name: "David K.",
+                county: "Nairobi"
+            }, {
+                text: "Great for business transfers — timely and professional.",
+                name: "Paul M.",
+                county: "Kiambu"
+            }, {
+                text: "Family road trip was comfortable and safe. Thanks ORM!",
+                name: "Grace A.",
+                county: "Kisii"
+            }, {
+                text: "Excellent vehicle for our safari — reliable and spacious.",
+                name: "Alex T.",
+                county: "Narok"
+            }, {
+                text: "Affordable rates and clear communication throughout.",
+                name: "Moses L.",
+                county: "Nakuru"
+            }, {
+                text: "Clean BnB and helpful hosts. Stayed two nights with no issues.",
+                name: "Esther N.",
+                county: "Kericho"
+            }, {
+                text: "Airport pickup was smooth and driver was waiting. Great service.",
+                name: "Lillian S.",
+                county: "Mombasa"
+            }, {
+                text: "Booked a long-distance transfer — punctual and professional.",
+                name: "Owen R.",
+                county: "Eldoret"
+            }, {
+                text: "Car was as advertised and fuel-efficient for our trip.",
+                name: "Sandra P.",
+                county: "Kajiado"
+            }, {
+                text: "Very responsive on WhatsApp and quick confirmations.",
+                name: "Kevin B.",
+                county: "Nairobi"
+            }, {
+                text: "Driver was courteous and the car was well maintained.",
+                name: "Amina H.",
+                county: "Kilifi"
+            }, {
+                text: "Perfect for our wedding transport needs. Highly recommended.",
+                name: "Peter Z.",
+                county: "Nakuru"
+            }, {
+                text: "Great value for money and excellent customer care.",
+                name: "Rebecca O.",
+                county: "Tharaka-Nithi"
+            }, {
+                text: "Smooth booking, flexible pickup location, and good service.",
+                name: "Mark C.",
+                county: "Nakuru"
+            }, {
+                text: "Driver knew the routes well and made our trip easy.",
+                name: "Fatima J.",
+                county: "Mombasa"
+            }, {
+                text: "Reliable cars and friendly booking team via WhatsApp.",
+                name: "Simon G.",
+                county: "Kisumu"
+            }, {
+                text: "Excellent support when plans changed — they adapted quickly.",
+                name: "Diana Q.",
+                county: "Murang'a"
+            }, {
+                text: "Comfortable ride and timely arrival. Will use again.",
+                name: "Thomas E.",
+                county: "Meru"
+            }, {
+                text: "Good communication and competitive pricing for long trips.",
+                name: "Joyce M.",
+                county: "Baringo"
+            }];
+
+            const widget = document.getElementById('testimonial-widget');
+            const bubble = document.getElementById('testimonial-bubble');
+            const textEl = document.getElementById('testimonial-text');
+            const metaEl = document.getElementById('testimonial-meta');
+            let index = 0;
+            const DISPLAY_MS = 8000;
+
+            function showTestimonial(i) {
+                const t = testimonials[i % testimonials.length];
+                textEl.textContent = `"${t.text}"`;
+                metaEl.textContent = `— ${t.name}, ${t.county} County`;
+
+                const isMobile = window.matchMedia('(max-width: 540px)').matches;
+                bubble.classList.remove('enter', 'exit');
+
+                if (isMobile) {
+                    // on mobile show as a stable banner (no off-screen offsets)
+                    bubble.style.transform = 'none';
+                    // ensure visible
+                    void bubble.offsetWidth;
+                    bubble.classList.add('enter');
+                    setTimeout(() => {
+                        bubble.classList.remove('enter');
+                        bubble.classList.add('exit');
+                    }, DISPLAY_MS - 1200);
+                    return;
+                }
+
+                // desktop: random origin offset to simulate "from different parts of the county"
+                const startX = -6 - Math.floor(Math.random() * 60); // smaller offset so bubble enters more visibly
+                const startY = 8 + Math.floor(Math.random() * 36);
+                const rot = (Math.random() * 6 - 3).toFixed(2);
+
+                bubble.style.transform = `translate(${startX}px, ${startY}px) rotate(${rot}deg)`;
+                // trigger reflow then enter
+                void bubble.offsetWidth;
+                bubble.classList.add('enter');
+
+                // schedule exit before next
+                setTimeout(() => {
+                    bubble.classList.remove('enter');
+                    bubble.classList.add('exit');
+                }, DISPLAY_MS - 1200);
+            }
+
+            // cycle
+            let interval = setInterval(() => {
+                index = (index + 1) % testimonials.length;
+                showTestimonial(index);
+            }, DISPLAY_MS);
+
+            // start immediately
+            showTestimonial(index);
+
+            // pause on hover to allow reading
+            widget.addEventListener('mouseover', () => {
+                clearInterval(interval);
+            });
+            widget.addEventListener('mouseout', () => {
+                clearInterval(interval);
+                interval = setInterval(() => {
+                    index = (index + 1) % testimonials.length;
+                    showTestimonial(index);
+                }, DISPLAY_MS);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
